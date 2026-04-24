@@ -31,11 +31,15 @@ Item {
     }
 
     function stopAnimation() {
+        // Stop all animations before destroying anything they reference
+        for (var j = 0; j < flyingAnims.length; j++) {
+            if (flyingAnims[j]) flyingAnims[j].stop()
+        }
         for (var i = 0; i < flyingCards.length; i++) {
             if (flyingCards[i]) flyingCards[i].destroy()
         }
-        for (var j = 0; j < flyingAnims.length; j++) {
-            if (flyingAnims[j]) flyingAnims[j].destroy()
+        for (var k = 0; k < flyingAnims.length; k++) {
+            if (flyingAnims[k]) flyingAnims[k].destroy()
         }
         flyingCards = []
         flyingAnims = []
@@ -121,8 +125,8 @@ Item {
                 }
                 NumberAnimation {
                     target: self.cardItem; property: "x"
-                    to: Math.min(Math.max(0, self.cardItem.x + self.hVel),
-                                 self.areaWidth - self.cWidth)
+                    to: self.cardItem ? Math.min(Math.max(0, self.cardItem.x + self.hVel),
+                                                 self.areaWidth - self.cWidth) : 0
                     duration: Math.round(self.bounceH1 / self.areaHeight * 480)
                     easing.type: Easing.Linear
                 }
@@ -144,8 +148,8 @@ Item {
                 }
                 NumberAnimation {
                     target: self.cardItem; property: "x"
-                    to: Math.min(Math.max(0, self.cardItem.x - self.hVel * 0.5),
-                                 self.areaWidth - self.cWidth)
+                    to: self.cardItem ? Math.min(Math.max(0, self.cardItem.x - self.hVel * 0.5),
+                                                 self.areaWidth - self.cWidth) : 0
                     duration: Math.round(self.bounceH2 / self.areaHeight * 480)
                     easing.type: Easing.Linear
                 }
