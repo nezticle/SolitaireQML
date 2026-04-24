@@ -98,7 +98,18 @@ Item {
                 property real origX: 0
                 property real origY: 0
 
-                onDoubleClicked: root.doubleClickedCard(cardDelegate.index)
+                onDoubleClicked: {
+                    // The second press of a double-click already created a proxy.
+                    // Destroy it now — the delegate will be gone after refreshGameState()
+                    // so onReleased will never fire to clean it up.
+                    if (cardMa.currentProxy) {
+                        cardMa.currentProxy.Drag.active = false
+                        cardMa.currentProxy.destroy()
+                        cardMa.currentProxy = null
+                    }
+                    root.draggingFromIndex = -1
+                    root.doubleClickedCard(cardDelegate.index)
+                }
 
                 onPressed: function(mouse) {
                     let groupCards = root.cards.slice(cardDelegate.index)

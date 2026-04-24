@@ -91,7 +91,14 @@ Item {
         property real origX: 0
         property real origY: 0
 
-        onDoubleClicked: root.doubleClicked()
+        onDoubleClicked: {
+            if (ma.currentProxy) {
+                ma.currentProxy.Drag.active = false
+                ma.currentProxy.destroy()
+                ma.currentProxy = null
+            }
+            root.doubleClicked()
+        }
 
         onPressed: function(mouse) {
             if (!root.topCard) return
