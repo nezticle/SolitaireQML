@@ -2,8 +2,9 @@
 """Downloads all 52 card SVGs + card back from Wikimedia Commons."""
 import os, time, urllib.request, urllib.error
 
+PROJECT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE = "https://commons.wikimedia.org/wiki/Special:FilePath"
-CARDS_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "cards")
+CARDS_DIR = os.path.join(PROJECT_DIR, "cards")
 os.makedirs(CARDS_DIR, exist_ok=True)
 
 RANK_NAMES = {

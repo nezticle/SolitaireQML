@@ -2,8 +2,9 @@
 """Generates simple WAV sound effects for the Solitaire game."""
 import wave, struct, math, os
 
+PROJECT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SAMPLE_RATE = 44100
-OUTPUT_DIR = os.path.join(os.path.dirname(__file__), "sounds")
+OUTPUT_DIR = os.path.join(PROJECT_DIR, "sounds")
 os.makedirs(OUTPUT_DIR, exist_ok=True)
 
 def write_wav(filename, samples):

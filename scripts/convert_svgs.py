@@ -5,13 +5,13 @@ Requires the svgtoqml tool from Qt 6.5+. Run once after setup.py, or
 re-run if you update the card SVGs or want to regenerate with different options.
 
 Usage:
-    python3 convert_svgs.py
+    python3 scripts/convert_svgs.py
 """
 import os, shutil, subprocess, sys
 
-SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
-CARDS_DIR  = os.path.join(SCRIPT_DIR, "cards")
-SHAPES_DIR = os.path.join(SCRIPT_DIR, "shapes")
+PROJECT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+CARDS_DIR   = os.path.join(PROJECT_DIR, "cards")
+SHAPES_DIR  = os.path.join(PROJECT_DIR, "shapes")
 
 # Locate svgtoqml: check PATH first, then common Qt install locations.
 SVGTOQML = (
@@ -26,7 +26,7 @@ if not os.path.exists(SVGTOQML):
 
 os.makedirs(SHAPES_DIR, exist_ok=True)
 
-converted, skipped, failed = 0, 0, []
+converted, failed = 0, []
 
 svgs = sorted(f for f in os.listdir(CARDS_DIR) if f.endswith(".svg"))
 print(f"Converting {len(svgs)} SVGs with {SVGTOQML} ...")
