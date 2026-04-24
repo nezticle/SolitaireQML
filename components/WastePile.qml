@@ -97,6 +97,7 @@ Item {
                 ma.currentProxy.destroy()
                 ma.currentProxy = null
             }
+            topCardVisual.dragging = false
             root.doubleClicked()
         }
 
