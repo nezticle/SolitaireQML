@@ -23,8 +23,9 @@ ApplicationWindow {
     readonly property real faceUpOffset:   cardHeight * 0.33
 
     // ── Settings ──────────────────────────────────────────────────────────
-    property int  drawMode:     1     // 1 or 3
-    property bool soundEnabled: true
+    property int    drawMode:      1        // 1 or 3
+    property bool   soundEnabled:  true
+    property string cardBackStyle: "blue"   // "blue" | "red" | "green" | "purple"
 
     // ── Game state (refreshed after every move) ──────────────────────────
     property var stockCards:  []
@@ -214,6 +215,31 @@ ApplicationWindow {
                     MenuSeparator {}
                     MenuItem { text: "Undo"; enabled: root.canUndo; onTriggered: root.undoMove() }
                     MenuSeparator {}
+                    MenuSeparator {}
+                    Menu {
+                        title: "Card Back"
+                        MenuItem {
+                            text: "Blue";   checkable: true
+                            checked: root.cardBackStyle === "blue"
+                            onTriggered: root.cardBackStyle = "blue"
+                        }
+                        MenuItem {
+                            text: "Red";    checkable: true
+                            checked: root.cardBackStyle === "red"
+                            onTriggered: root.cardBackStyle = "red"
+                        }
+                        MenuItem {
+                            text: "Green";  checkable: true
+                            checked: root.cardBackStyle === "green"
+                            onTriggered: root.cardBackStyle = "green"
+                        }
+                        MenuItem {
+                            text: "Purple"; checkable: true
+                            checked: root.cardBackStyle === "purple"
+                            onTriggered: root.cardBackStyle = "purple"
+                        }
+                    }
+                    MenuSeparator {}
                     MenuItem { text: "Quit"; onTriggered: Qt.quit() }
                 }
             }
@@ -281,6 +307,7 @@ ApplicationWindow {
                 cards:      root.stockCards
                 cardWidth:  root.cardWidth
                 cardHeight: root.cardHeight
+                backStyle:  root.cardBackStyle
                 onClicked: {
                     Undo.push(Logic.getSnapshot())
                     let r = Logic.clickStock()
@@ -347,6 +374,7 @@ ApplicationWindow {
                     faceUpOffset:   root.faceUpOffset
                     dragLayer:      theDragLayer
                     maxHeight:      gameArea.height - topRow.height - root.pileSpacing * 3
+                    backStyle:      root.cardBackStyle
                     dropHandler: function(fromPileId, fromCardIndex, toPileIndex) {
                         return root.handleDrop(fromPileId, fromCardIndex, "tableau", toPileIndex)
                     }

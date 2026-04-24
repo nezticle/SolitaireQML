@@ -5,16 +5,17 @@ import QtQuick
 Item {
     id: root
 
-    required property int  pileIndex
-    required property var  cards
-    required property real cardWidth
-    required property real cardHeight
-    required property real faceDownOffset
-    required property real faceUpOffset
-    required property Item dragLayer
-    required property real maxHeight
+    required property int    pileIndex
+    required property var    cards
+    required property real   cardWidth
+    required property real   cardHeight
+    required property real   faceDownOffset
+    required property real   faceUpOffset
+    required property Item   dragLayer
+    required property real   maxHeight
+    required property string backStyle
     // handleDrop(fromPileId, fromCardIndex, toPileIndex) → bool
-    required property var  dropHandler
+    required property var    dropHandler
 
     signal doubleClickedCard(int cardIndex)
 
@@ -77,11 +78,12 @@ Item {
 
             Card {
                 id: theCard
-                width:  root.cardWidth
-                height: root.cardHeight
+                width:     root.cardWidth
+                height:    root.cardHeight
                 suit:      root.cards[cardDelegate.index].suit
                 rank:      root.cards[cardDelegate.index].rank
                 faceUp:    root.cards[cardDelegate.index].faceUp
+                backStyle: root.backStyle
                 cardWidth: root.cardWidth
                 cardHeight: root.cardHeight
             }

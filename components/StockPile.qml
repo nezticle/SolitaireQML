@@ -4,9 +4,10 @@ import QtQuick
 Item {
     id: root
 
-    required property var  cards
-    required property real cardWidth
-    required property real cardHeight
+    required property var    cards
+    required property real   cardWidth
+    required property real   cardHeight
+    required property string backStyle
 
     signal clicked()
 
@@ -33,10 +34,11 @@ Item {
 
     // ── Top card (face-down) ───────────────────────────────────────────
     Card {
-        visible: root.cards.length > 0
+        visible:   root.cards.length > 0
         suit:      root.cards.length > 0 ? root.cards[root.cards.length - 1].suit : "S"
         rank:      root.cards.length > 0 ? root.cards[root.cards.length - 1].rank : 1
         faceUp:    false
+        backStyle: root.backStyle
         cardWidth: root.cardWidth
         cardHeight: root.cardHeight
     }

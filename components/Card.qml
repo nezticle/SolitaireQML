@@ -1,6 +1,8 @@
 import QtQuick
 
 // Single playing card with flip animation.
+// Front face rendered via hardware-accelerated QML Shape (from shapes/<cardId>.qml).
+// Back face rendered by CardBack with selectable color style.
 Item {
     id: root
 
@@ -10,7 +12,8 @@ Item {
     required property real   cardWidth
     required property real   cardHeight
 
-    property bool highlighted: false
+    property bool   highlighted: false
+    property string backStyle:   "blue"   // passed through from root window
 
     width:  cardWidth
     height: cardHeight
@@ -49,25 +52,29 @@ Item {
     }
 
     // ── Front face ────────────────────────────────────────────────────────
-    Rectangle {
+    Item {
+        id: frontFace
         width:  root.cardWidth
         height: root.cardHeight
-        radius: root.cardWidth * 0.05
-        color: "white"
-        border.color: root.highlighted ? "#FFD700" : "#AAAAAA"
-        border.width: root.highlighted ? 2 : 1
-        clip: true
         visible: root.flipAngle <= 90 || root.flipAngle >= 270
 
-        Image {
+        // Hardware-accelerated shape from svgtoqml-converted QML
+        Loader {
+            id: faceLoader
+            source: Qt.resolvedUrl("../shapes/" + root.cardId + ".qml")
+            onLoaded: {
+                item.width  = Qt.binding(function() { return root.cardWidth  })
+                item.height = Qt.binding(function() { return root.cardHeight })
+            }
+        }
+
+        // Transparent overlay for drop-target highlight
+        Rectangle {
             anchors.fill: parent
-            anchors.margins: 2
-            source: Qt.resolvedUrl("../cards/" + root.cardId + ".svg")
-            fillMode: Image.PreserveAspectFit
-            sourceSize.width:  root.cardWidth  * 2
-            sourceSize.height: root.cardHeight * 2
-            smooth: true
-            asynchronous: true
+            color: "transparent"
+            radius: root.cardWidth * 0.05
+            border.color: root.highlighted ? "#FFD700" : "transparent"
+            border.width: root.highlighted ? 2 : 0
         }
 
         transform: Rotation {
@@ -79,28 +86,18 @@ Item {
     }
 
     // ── Back face ─────────────────────────────────────────────────────────
-    Rectangle {
+    Item {
+        id: backFace
         width:  root.cardWidth
         height: root.cardHeight
-        radius: root.cardWidth * 0.05
-        color: "white"
-        border.color: "#AAAAAA"
-        border.width: 1
-        clip: true
         visible: root.flipAngle > 90 && root.flipAngle < 270
 
-        Image {
+        CardBack {
             anchors.fill: parent
-            anchors.margins: 2
-            source: Qt.resolvedUrl("../cards/back.svg")
-            fillMode: Image.PreserveAspectFit
-            sourceSize.width:  root.cardWidth  * 2
-            sourceSize.height: root.cardHeight * 2
-            smooth: true
-            asynchronous: true
+            backStyle: root.backStyle
         }
 
-        // Counter-rotate so the back image renders un-mirrored
+        // Counter-rotate so back renders un-mirrored
         transform: Rotation {
             origin.x: root.cardWidth  / 2
             origin.y: root.cardHeight / 2
